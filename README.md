@@ -2,6 +2,8 @@
 
 Basic example of a kanban board in zig+htmx.
 
+> Tested on `zig 0.15.2`
+
 ![screenshot](./screenshot.png)
 
 Relies on two packages, as seen in `build.zig.zon`:

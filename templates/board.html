@@ -1,19 +1,32 @@
+<!-- This template is rendered dynamically by src/root.zig -->
+<!-- Kept for reference only -->
 <div class="column">
     <h2>To Do</h2>
-    <div id="todo" class="cards">
-        <div class="card">Example task 1</div>
-        <div class="card">Example task 2</div>
+    <div id="todo" class="cards" data-column="todo">
     </div>
+    <form class="add-card-form" hx-post="/cards" hx-target="#todo" hx-swap="beforeend" hx-on::after-request="this.reset()">
+        <input type="hidden" name="column" value="todo">
+        <input type="text" name="title" placeholder="Add a card..." required>
+        <button type="submit">+</button>
+    </form>
 </div>
 <div class="column">
     <h2>In Progress</h2>
-    <div id="in-progress" class="cards">
-        <div class="card">Working on feature</div>
+    <div id="in-progress" class="cards" data-column="in-progress">
     </div>
+    <form class="add-card-form" hx-post="/cards" hx-target="#in-progress" hx-swap="beforeend" hx-on::after-request="this.reset()">
+        <input type="hidden" name="column" value="in-progress">
+        <input type="text" name="title" placeholder="Add a card..." required>
+        <button type="submit">+</button>
+    </form>
 </div>
 <div class="column">
     <h2>Done</h2>
-    <div id="done" class="cards">
-        <div class="card">Completed item</div>
+    <div id="done" class="cards" data-column="done">
     </div>
+    <form class="add-card-form" hx-post="/cards" hx-target="#done" hx-swap="beforeend" hx-on::after-request="this.reset()">
+        <input type="hidden" name="column" value="done">
+        <input type="text" name="title" placeholder="Add a card..." required>
+        <button type="submit">+</button>
+    </form>
 </div>

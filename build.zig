@@ -7,16 +7,22 @@ pub fn build(b: *std.Build) void {
         .target = target,
         .optimize = optimize,
     });
+    const zqlite = b.dependency("zqlite", .{
+        .target = target,
+        .optimize = optimize,
+    });
 
     const mod = b.addModule("kanban_zig", .{
         .root_source_file = b.path("src/root.zig"),
         .target = target,
         .imports = &.{
             .{ .name = "httpz", .module = httpz.module("httpz") },
+            .{ .name = "zqlite", .module = zqlite.module("zqlite") },
         },
     });
     mod.addAnonymousImport("../../templates/index.html", .{ .root_source_file = b.path("templates/index.html") });
     mod.addAnonymousImport("../../templates/board.html", .{ .root_source_file = b.path("templates/board.html") });
+    mod.addAnonymousImport("../../templates/card.html", .{ .root_source_file = b.path("templates/card.html") });
     const exe = b.addExecutable(.{
         .name = "kanban_zig",
         .root_module = b.createModule(.{
@@ -30,6 +36,9 @@ pub fn build(b: *std.Build) void {
     });
 
     exe.root_module.addImport("httpz", httpz.module("httpz"));
+    exe.root_module.addImport("zqlite", zqlite.module("zqlite"));
+    exe.linkSystemLibrary("sqlite3");
+    exe.linkLibC();
 
     b.installArtifact(exe);
     const run_step = b.step("run", "Run the app");

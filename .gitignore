@@ -1,2 +1,4 @@
+.claude
+*.db
 zig-out
 .zig-cache

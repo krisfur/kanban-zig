@@ -1,0 +1,4 @@
+<div class="card" id="card-{{id}}" data-id="{{id}}" hx-delete="/cards/{{id}}" hx-trigger="delete" hx-swap="outerHTML">
+    <span class="card-title">{{title}}</span>
+    <button class="delete-btn" onclick="htmx.trigger(this.parentElement, 'delete')">×</button>
+</div>
